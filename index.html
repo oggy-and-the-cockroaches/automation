@@ -4,294 +4,33 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CodeTyper — Standalone AI Screenshot &amp; Auto-Typer</title>
-  <style>
-    :root {
-      --bg: #12121c;
-      --surface: #181825;
-      --card: #242436;
-      --border: #334155;
-      --text: #ebeef5;
-      --muted: #9ca3af;
-      --green: #10b981;
-      --green-hover: #059669;
-      --blue: #6366f1;
-      --cyan: #0e7490;
-      --red: #ef4444;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-    }
-
-    a { color: inherit; text-decoration: none; }
-
-    .container {
-      max-width: 1000px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
-
-    /* Header / Nav */
-    header {
-      border-bottom: 1px solid var(--border);
-      background: rgba(24, 24, 37, 0.85);
-      backdrop-filter: blur(8px);
-      position: sticky;
-      top: 0;
-      z-index: 10;
-    }
-
-    .nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 64px;
-    }
-
-    .brand {
-      font-weight: 700;
-      font-size: 1.15rem;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .brand-badge {
-      background: var(--blue);
-      color: #fff;
-      font-size: 0.72rem;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-weight: 600;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 20px;
-      font-size: 0.92rem;
-      color: var(--muted);
-    }
-
-    .nav-links a:hover { color: var(--text); }
-
-    /* Hero */
-    .hero {
-      padding: 72px 0 56px;
-      text-align: center;
-      background: radial-gradient(circle at top center, rgba(99, 102, 241, 0.16), transparent 60%);
-    }
-
-    .hero h1 {
-      font-size: clamp(2rem, 4.5vw, 3rem);
-      line-height: 1.15;
-      margin-bottom: 16px;
-      letter-spacing: -0.02em;
-    }
-
-    .hero p {
-      color: var(--muted);
-      max-width: 650px;
-      margin: 0 auto 30px;
-      font-size: 1.05rem;
-    }
-
-    .cta-row {
-      display: flex;
-      justify-content: center;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 13px 24px;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 0.98rem;
-      cursor: pointer;
-      transition: transform 0.12s ease, background 0.15s ease;
-    }
-
-    .btn:active { transform: translateY(1px); }
-
-    .btn-primary {
-      background: var(--green);
-      color: #06281e;
-    }
-
-    .btn-primary:hover { background: var(--green-hover); color: #fff; }
-
-    .btn-secondary {
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: var(--text);
-    }
-
-    .btn-secondary:hover { border-color: var(--blue); }
-
-    .meta-pills {
-      margin-top: 22px;
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
-
-    .pill {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 4px 12px;
-      border-radius: 999px;
-    }
-
-    /* Sections */
-    section { padding: 52px 0; }
-
-    .section-title {
-      font-size: 1.55rem;
-      margin-bottom: 8px;
-    }
-
-    .section-sub {
-      color: var(--muted);
-      margin-bottom: 28px;
-      font-size: 0.96rem;
-    }
-
-    /* Grid cards */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 16px;
-    }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 20px;
-    }
-
-    .card h3 {
-      font-size: 1.02rem;
-      margin-bottom: 8px;
-    }
-
-    .card p {
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    /* Hotkeys table */
-    .hotkey-list {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 12px;
-    }
-
-    .hotkey-item {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px 16px;
-    }
-
-    kbd {
-      background: var(--card);
-      border: 1px solid #475569;
-      border-bottom-width: 3px;
-      border-radius: 6px;
-      padding: 4px 10px;
-      font-family: Consolas, monospace;
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: #fff;
-      white-space: nowrap;
-    }
-
-    .hotkey-desc strong {
-      display: block;
-      font-size: 0.94rem;
-    }
-
-    .hotkey-desc span {
-      color: var(--muted);
-      font-size: 0.85rem;
-    }
-
-    /* Steps */
-    .steps {
-      display: grid;
-      gap: 14px;
-    }
-
-    .step {
-      display: flex;
-      gap: 16px;
-      align-items: flex-start;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 18px 20px;
-    }
-
-    .step-num {
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      background: var(--blue);
-      color: #fff;
-      font-weight: 700;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-    }
-
-    .step h4 { margin-bottom: 4px; font-size: 1rem; }
-    .step p { color: var(--muted); font-size: 0.9rem; }
-
-    code {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      padding: 2px 6px;
-      border-radius: 5px;
-      font-family: Consolas, monospace;
-      font-size: 0.86em;
-      color: #a5b4fc;
-    }
-
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 28px 0;
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.86rem;
-    }
-  </style>
+  <meta name="description" content="CodeTyper is a 40 KB standalone Windows utility that captures your screen, solves coding problems with Gemini AI, and types code as real OS keystrokes via Win32 SendInput." />
+  <meta property="og:title" content="CodeTyper — Standalone AI Screenshot &amp; Auto-Typer" />
+  <meta property="og:description" content="Capture, solve with Gemini 2.5 Flash, and auto-type code as real Win32 keystrokes in a single 40 KB executable." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%236366f1'/%3E%3Cstop offset='100%25' stop-color='%2310b981'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-weight='bold' font-size='14' fill='white'%3E%26gt;_%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <header>
     <div class="container nav">
-      <div class="brand">
+      <a href="#" class="brand">
+        <span class="brand-icon" aria-hidden="true">&gt;_</span>
         <span>CodeTyper</span>
-        <span class="brand-badge">Standalone .EXE</span>
-      </div>
-      <nav class="nav-links">
+        <span class="brand-badge">40 KB .EXE</span>
+      </a>
+
+      <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-links">
+        &#9776;
+      </button>
+
+      <nav id="nav-links" class="nav-links" aria-label="Primary navigation">
+        <a href="#simulator">Live Simulator</a>
         <a href="#how-to-use">How to Use</a>
         <a href="#hotkeys">Hotkeys</a>
-        <a href="#features">Features</a>
+        <a href="#verify">Verify</a>
+        <a href="#faq">FAQ</a>
+        <a class="nav-download" href="CodeTyper.exe" download="CodeTyper.exe">Download .exe</a>
       </nav>
     </div>
   </header>
@@ -299,30 +38,164 @@
   <main>
     <section class="hero">
       <div class="container">
+        <div class="hero-eyebrow">Win32 SendInput &bull; Gemini 2.5 Flash &bull; Zero Dependencies</div>
         <h1>Capture, Solve &amp; Auto-Type Code in One Tiny <code>.exe</code></h1>
         <p>
           CodeTyper is a 40 KB standalone Windows utility that captures your screen, solves coding
-          problems with Gemini AI, and types code as real OS keystrokes into any editor or browser.
+          problems with Gemini AI, and types code as real OS keystrokes into any editor or browser IDE.
         </p>
         <div class="cta-row">
           <a class="btn btn-primary" href="CodeTyper.exe" download="CodeTyper.exe">
             Download CodeTyper.exe (40 KB)
           </a>
-          <a class="btn btn-secondary" href="#how-to-use">Read Quick Guide</a>
+          <a class="btn btn-secondary" href="#simulator">Try Interactive Simulator</a>
         </div>
         <div class="meta-pills">
           <span class="pill">Windows 10 / 11</span>
           <span class="pill">No Installer</span>
-          <span class="pill">No Extra DLLs</span>
+          <span class="pill">No Python / Node Required</span>
           <span class="pill">System Tray &amp; Global Hotkeys</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="simulator">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Interactive Workflow Simulator</h2>
+            <p class="section-sub">Test multi-shot queuing, Gemini solving, human typing jitter, and IDE auto-indent protection right in your browser.</p>
+          </div>
+          <label class="check-row" title="Allow F2, F6, F8, F9, Esc to control the simulator">
+            <input type="checkbox" id="sim-hotkeys-toggle" />
+            <span>Enable Keyboard Hotkeys (F2/F6/F8/F9/Esc)</span>
+          </label>
+        </div>
+
+        <div class="sim-shell" role="region" aria-label="CodeTyper Interactive Simulator">
+          <div class="sim-topbar">
+            <div class="sim-title-group">
+              <div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <span>CodeTyper v1.0 &mdash; Sandbox</span>
+            </div>
+            <div class="sim-status-row">
+              <span id="shots-badge" class="status-badge">Shots: 0</span>
+              <span id="status-badge" class="status-badge" aria-live="polite">Idle &mdash; Ready</span>
+            </div>
+          </div>
+
+          <div class="sim-grid">
+            <div class="sim-controls">
+              <div class="ctrl-group">
+                <label class="ctrl-label" for="sim-problem">Sample Screen Problem</label>
+                <select id="sim-problem" class="ctrl-select">
+                  <option value="two_sum">Two Sum (Hash Map)</option>
+                  <option value="merge_intervals">Merge Intervals</option>
+                  <option value="binary_search">Binary Search</option>
+                </select>
+              </div>
+
+              <div class="ctrl-group">
+                <label class="ctrl-label" for="sim-lang">Target Language</label>
+                <select id="sim-lang" class="ctrl-select">
+                  <option value="Auto">Auto (Screen &rarr; Python)</option>
+                  <option value="Python">Python</option>
+                  <option value="C++">C++</option>
+                  <option value="Java">Java</option>
+                  <option value="JavaScript">JavaScript</option>
+                  <option value="C">C</option>
+                </select>
+              </div>
+
+              <div class="ctrl-row">
+                <button id="btn-shot" type="button" class="btn btn-secondary btn-sm">+ Shot (F2)</button>
+                <button id="btn-solve" type="button" class="btn btn-blue btn-sm">Capture &amp; Solve (F6)</button>
+              </div>
+
+              <div class="ctrl-group">
+                <label class="ctrl-label" for="sim-delay">
+                  <span>Keystroke Delay</span>
+                  <span><strong id="sim-delay-val">18 ms</strong> &bull; <span id="sim-wpm">~667 WPM</span></span>
+                </label>
+                <input id="sim-delay" type="range" min="2" max="100" value="18" />
+              </div>
+
+              <div class="ctrl-group">
+                <label class="ctrl-label" for="sim-countdown">Start Countdown</label>
+                <select id="sim-countdown" class="ctrl-select">
+                  <option value="0">0s (Instant)</option>
+                  <option value="1" selected>1s</option>
+                  <option value="3">3s</option>
+                  <option value="5">5s</option>
+                </select>
+              </div>
+
+              <label class="check-row">
+                <input type="checkbox" id="sim-jitter" checked />
+                <span>Human Typing Jitter (&plusmn;35%)</span>
+              </label>
+
+              <label class="check-row">
+                <input type="checkbox" id="sim-ignore-tabs" checked />
+                <span>Ignore tabs</span>
+              </label>
+
+              <label class="check-row">
+                <input type="checkbox" id="sim-strip-spaces" checked />
+                <span>Strip leading spaces (IDE safe)</span>
+              </label>
+
+              <div class="ctrl-row">
+                <button id="btn-start" type="button" class="btn btn-primary btn-sm">Start Typing (F8)</button>
+                <button id="btn-stop" type="button" class="btn btn-danger btn-sm">Stop (F9)</button>
+              </div>
+
+              <div class="sim-hotkey-hint">
+                <span>Simulates Win32 <code>SendInput</code></span>
+                <button id="btn-clear" type="button" class="btn btn-secondary btn-sm">Clear Editor</button>
+              </div>
+            </div>
+
+            <div class="sim-ide">
+              <div class="ide-tabs">
+                <div class="ide-filename">
+                  <span>Target IDE:</span>
+                  <code id="ide-filename">solution.py</code>
+                </div>
+                <div class="ide-actions">
+                  <label class="check-row" title="Simulates browser IDEs like Monaco/CodeMirror that auto-indent after Enter">
+                    <input type="checkbox" id="sim-ide-autoindent" checked />
+                    <span>Simulate IDE Auto-Indent</span>
+                  </label>
+                  <button id="btn-copy-code" type="button" class="btn btn-secondary btn-sm">Copy Code</button>
+                </div>
+              </div>
+
+              <div class="ide-body">
+                <div id="ide-gutter" class="ide-gutter" aria-hidden="true">1</div>
+                <pre id="ide-code" class="ide-code" aria-label="Simulated target code editor"></pre>
+              </div>
+
+              <div class="ide-footer">
+                <div class="progress-track" aria-hidden="true">
+                  <div id="ide-progress" class="progress-fill"></div>
+                </div>
+                <span id="ide-stats">0 / 0 chars (0%) &bull; 0.0s</span>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
     <section id="how-to-use">
       <div class="container">
-        <h2 class="section-title">How to Use CodeTyper</h2>
-        <p class="section-sub">Up and running in under 30 seconds — just download and double-click.</p>
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">How to Use CodeTyper</h2>
+            <p class="section-sub">Up and running in under 30 seconds &mdash; just download and double-click.</p>
+          </div>
+        </div>
 
         <div class="steps">
           <div class="step">
@@ -342,8 +215,9 @@
               <h4>Set Language &amp; API Key (Optional)</h4>
               <p>
                 Choose your target language (<code>Auto (Screen)</code>, C++, Python, Java, C, JavaScript).
-                You can also paste your own Gemini API key in the <strong>Key</strong> box (stored in
-                <code>%AppData%\CodeTyper\gemini_key.txt</code>).
+                You can also paste your own Gemini API key in the <strong>Key</strong> box &mdash; stored locally in
+                <code>%AppData%\CodeTyper\gemini_key.txt</code>
+                <button type="button" class="btn btn-secondary btn-sm" style="margin-left:8px" data-copy="%AppData%\CodeTyper\gemini_key.txt" data-label="key path">Copy Path</button>
               </p>
             </div>
           </div>
@@ -354,7 +228,7 @@
               <h4>Capture &amp; Solve with <code>F2</code> / <code>F6</code></h4>
               <p>
                 Open the problem on your screen. Press <kbd>F2</kbd> to queue one or more screenshots
-                (useful if you need to scroll), then press <kbd>F6</kbd> to solve. Or just press <kbd>F6</kbd>
+                (useful if you need to scroll), then press <kbd>F6</kbd> to solve. Or press <kbd>F6</kbd>
                 directly to capture and solve in one step.
               </p>
             </div>
@@ -377,67 +251,79 @@
 
     <section id="hotkeys">
       <div class="container">
-        <h2 class="section-title">Global Hotkeys</h2>
-        <p class="section-sub">Works from anywhere on Windows, even while CodeTyper is hidden in the tray.</p>
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Global Hotkeys</h2>
+            <p class="section-sub">Works from anywhere on Windows, even while CodeTyper is minimized to the tray. Click any hotkey to inspect its behavior.</p>
+          </div>
+        </div>
 
         <div class="hotkey-list">
-          <div class="hotkey-item">
+          <button type="button" class="hotkey-item active" data-key="F2">
             <kbd>F2</kbd>
             <div class="hotkey-desc">
               <strong>Add Screenshot (+ Shot)</strong>
               <span>Queues the current screen for multi-part problems.</span>
             </div>
-          </div>
-          <div class="hotkey-item">
+          </button>
+          <button type="button" class="hotkey-item" data-key="F6">
             <kbd>F6</kbd>
             <div class="hotkey-desc">
               <strong>Capture &amp; Solve</strong>
               <span>Sends queued shots (or a fresh capture) to Gemini 2.5 Flash.</span>
             </div>
-          </div>
-          <div class="hotkey-item">
+          </button>
+          <button type="button" class="hotkey-item" data-key="F7">
             <kbd>F7</kbd>
             <div class="hotkey-desc">
               <strong>Hide / Show Window</strong>
               <span>Toggles visibility to the Windows system tray.</span>
             </div>
-          </div>
-          <div class="hotkey-item">
+          </button>
+          <button type="button" class="hotkey-item" data-key="F8">
             <kbd>F8</kbd>
             <div class="hotkey-desc">
               <strong>Start / Pause / Resume Typing</strong>
               <span>Types code via Win32 <code>SendInput</code> keystrokes.</span>
             </div>
-          </div>
-          <div class="hotkey-item">
+          </button>
+          <button type="button" class="hotkey-item" data-key="F9">
             <kbd>F9</kbd>
             <div class="hotkey-desc">
               <strong>Stop Typing</strong>
               <span>Immediately cancels the active typing job.</span>
             </div>
-          </div>
-          <div class="hotkey-item">
+          </button>
+          <button type="button" class="hotkey-item" data-key="ESC">
             <kbd>Esc</kbd>
             <div class="hotkey-desc">
               <strong>Emergency Abort</strong>
               <span>Stops auto-typing instantly from any window.</span>
             </div>
-          </div>
+          </button>
+        </div>
+
+        <div id="hotkey-detail" class="hotkey-detail" aria-live="polite">
+          F2 (RegisterHotKey): Captures the active virtual screen into memory and appends it to the screenshot queue. Ideal for long problem statements where you scroll down and capture 2-3 pages before solving.
         </div>
       </div>
     </section>
 
     <section id="features">
       <div class="container">
-        <h2 class="section-title">Built-in Features</h2>
-        <p class="section-sub">Engineered to work reliably with modern web and desktop IDEs.</p>
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Built-in Features</h2>
+            <p class="section-sub">Engineered to work reliably with modern web and desktop IDEs.</p>
+          </div>
+        </div>
 
         <div class="grid">
           <div class="card">
             <h3>Real OS Keystrokes</h3>
             <p>
               Uses Win32 <code>SendInput</code> so keystrokes register in Monaco, CodeMirror, VS Code,
-              and browser-based coding platforms.
+              and browser-based coding platforms without clipboard paste restrictions.
             </p>
           </div>
           <div class="card">
@@ -450,7 +336,7 @@
           <div class="card">
             <h3>Human Typing Jitter</h3>
             <p>
-              Adjustable delay (<code>2–100 ms</code> per character) with optional random jitter and a
+              Adjustable delay (<code>2&ndash;100 ms</code> per character) with optional random jitter and a
               configurable start countdown.
             </p>
           </div>
@@ -464,12 +350,97 @@
         </div>
       </div>
     </section>
+
+    <section id="verify">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Verify Download Integrity</h2>
+            <p class="section-sub">Confirm your downloaded <code>CodeTyper.exe</code> (40,960 bytes) matches the published SHA-256 checksum.</p>
+          </div>
+        </div>
+
+        <div class="verify-box">
+          <div>
+            <div class="ctrl-label" style="margin-bottom:6px">SHA-256 Checksum</div>
+            <div class="copy-row">
+              <code>289DC80E19CEF772A77BE3E651F360B4B304F1DDFD210E80EBB27BB167F22C57</code>
+              <button type="button" class="btn btn-secondary btn-sm" data-copy="289DC80E19CEF772A77BE3E651F360B4B304F1DDFD210E80EBB27BB167F22C57" data-label="SHA-256 hash">Copy Hash</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="ctrl-label" style="margin-bottom:6px">Verify in PowerShell</div>
+            <div class="copy-row">
+              <code>Get-FileHash .\CodeTyper.exe -Algorithm SHA256</code>
+              <button type="button" class="btn btn-secondary btn-sm" data-copy="Get-FileHash .\CodeTyper.exe -Algorithm SHA256" data-label="PowerShell command">Copy Command</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Troubleshooting &amp; FAQ</h2>
+            <p class="section-sub">Quick answers for common Windows and IDE setup questions.</p>
+          </div>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>Why does Windows SmartScreen show a warning?</span>
+              <span class="faq-chevron">&#9662;</span>
+            </button>
+            <div class="faq-a">
+              CodeTyper is a compact, unsigned standalone Win32 binary. Windows SmartScreen flags newly downloaded unsigned executables by default. Verify the SHA-256 hash above, then click <em>More info &rarr; Run anyway</em>.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>My browser IDE is double-indenting the typed code. How do I fix it?</span>
+              <span class="faq-chevron">&#9662;</span>
+            </button>
+            <div class="faq-a">
+              Web editors like Monaco and CodeMirror automatically insert indentation after pressing Enter. Keep <strong>Ignore tabs</strong> and <strong>Strip leading spaces</strong> enabled in CodeTyper so the editor handles indentation cleanly. You can test this behavior in the <a href="#simulator" style="color:#a5b4fc;text-decoration:underline">Live Simulator</a> above.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>Why don't hotkeys or typing work inside an Administrator window?</span>
+              <span class="faq-chevron">&#9662;</span>
+            </button>
+            <div class="faq-a">
+              Windows User Interface Privilege Isolation (UIPI) blocks standard-privilege processes from sending <code>SendInput</code> keystrokes to elevated (Administrator) windows. Run <code>CodeTyper.exe</code> as Administrator if your target IDE is elevated.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>Where is my Gemini API key stored?</span>
+              <span class="faq-chevron">&#9662;</span>
+            </button>
+            <div class="faq-a">
+              Your key is saved locally on your machine at <code>%AppData%\CodeTyper\gemini_key.txt</code> and is only sent directly to Google's Gemini API endpoint when you press <kbd>F6</kbd>.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer>
     <div class="container">
-      CodeTyper &mdash; Single-file Windows executable. Place <code>index.html</code> and <code>CodeTyper.exe</code> together to host anywhere.
+      CodeTyper &mdash; Single-file Windows executable. Host <code>index.html</code>, <code>styles.css</code>, <code>app.js</code>, and <code>CodeTyper.exe</code> together anywhere.
     </div>
   </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
 </body>
 </html>
